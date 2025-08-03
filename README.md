@@ -28,7 +28,7 @@ Open a new terminal.
 
 Navigate to the backend folder:
 
-cd intern-portal-backend
+cd Intern-portal-backend
 
 Install the necessary dependencies:
 
