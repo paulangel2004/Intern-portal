@@ -1,0 +1,303 @@
+/* Global Styles & Variables */
+:root {
+    /* Colors */
+    --bg-gradient-start: #1a2a6c;
+    --bg-gradient-end: #0a0a2a;
+    --accent-blue: #00bcd4;
+    --accent-purple: #8e2de2;
+    --text-primary: #e0e0e0;
+    --text-secondary: #b0b0b0;
+    --text-highlight: #ffffff;
+
+    /* Glassmorphism */
+    --glass-bg-color: rgba(255, 255, 255, 0.08);
+    --glass-border-color: rgba(255, 255, 255, 0.15);
+    --glass-blur: 15px;
+    --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+
+    /* Fonts */
+    --font-primary: 'Poppins', sans-serif;
+    --font-secondary: 'Inter', sans-serif;
+
+    /* Spacing */
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 32px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body, #root { /* Assuming #root is your React app's root div */
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    font-family: var(--font-secondary);
+    color: var(--text-primary);
+    background: radial-gradient(circle at top left, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: var(--spacing-md); /* Add some padding for smaller screens */
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Leaderboard Container */
+.leaderboard-container {
+    background: var(--glass-bg-color);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border-color);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur)); /* For Safari */
+    padding: var(--spacing-lg);
+    max-width: 900px;
+    width: 100%;
+    margin: auto; /* Center the container */
+    animation: fadeIn 0.8s ease-out forwards; /* Add fade-in animation */
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Header */
+.leaderboard-header {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.leaderboard-header h1 {
+    font-family: var(--font-primary);
+    font-size: 2.8em;
+    color: var(--text-highlight);
+    margin-bottom: var(--spacing-sm);
+    text-shadow: 0px 0px 10px rgba(0, 188, 212, 0.3); /* Subtle glow */
+}
+
+/* Leaderboard Table */
+.leaderboard-table-wrapper {
+    overflow-x: auto; /* For responsive tables on small screens */
+    padding-bottom: var(--spacing-sm); /* Prevents scrollbar from hiding content */
+}
+
+.leaderboard-table {
+    width: 100%;
+    border-collapse: separate; /* Allows for rounded corners on cells */
+    border-spacing: 0 var(--spacing-xs); /* Space between rows */
+}
+
+.leaderboard-table thead th {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 0.95em;
+    color: var(--text-secondary);
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-align: left;
+    background: rgba(0, 0, 0, 0.2); /* Slightly darker header background */
+    position: sticky;
+    top: 0;
+    z-index: 10; /* Keep header visible on scroll */
+}
+
+.leaderboard-table tbody tr {
+    background: rgba(255, 255, 255, 0.05); /* Lighter background for rows */
+    border-radius: 8px; /* Rounded corners for rows */
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, background 0.2s ease-out;
+}
+
+.leaderboard-table tbody tr:hover {
+    transform: translateY(-3px); /* Lift effect */
+    box-shadow: 0 8px 20px rgba(0, 188, 212, 0.2), 0 4px 10px rgba(0, 0, 0, 0.1); /* Vibrant shadow */
+    background: rgba(0, 188, 212, 0.1); /* Subtle highlight on hover */
+    cursor: pointer;
+}
+
+.leaderboard-table tbody tr.top-1 {
+    background: linear-gradient(90deg, rgba(255,215,0,0.2) 0%, rgba(255,215,0,0.05) 100%); /* Gold tint for 1st place */
+}
+.leaderboard-table tbody tr.top-2 {
+    background: linear-gradient(90deg, rgba(192,192,192,0.2) 0%, rgba(192,192,192,0.05) 100%); /* Silver tint for 2nd place */
+}
+.leaderboard-table tbody tr.top-3 {
+    background: linear-gradient(90deg, rgba(205,127,50,0.2) 0%, rgba(205,127,50,0.05) 100%); /* Bronze tint for 3rd place */
+}
+
+.leaderboard-table tbody td {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 1em;
+    color: var(--text-primary);
+    vertical-align: middle;
+}
+
+.leaderboard-table tbody td:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.leaderboard-table tbody td:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.leaderboard-table .rank {
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 1.2em;
+    color: var(--accent-blue);
+    text-align: center;
+    width: 60px; /* Fixed width for rank column */
+}
+
+.leaderboard-table .player-name {
+    font-weight: 500;
+}
+
+.leaderboard-table .score {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    color: var(--text-highlight);
+    text-align: right;
+}
+
+/* Animated Buttons */
+.leaderboard-controls {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap; /* Allow buttons to wrap on smaller screens */
+    margin-top: var(--spacing-md);
+}
+
+.btn {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 50px; /* Pill shape */
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden; /* For ripple effect */
+    background: linear-gradient(45deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+    color: var(--text-highlight);
+    box-shadow: 0 4px 15px rgba(0, 188, 212, 0.4);
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 188, 212, 0.6), 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.5); /* Focus ring */
+}
+
+/* Add a subtle "pulse" effect for primary action button, e.g., "Refresh" */
+.btn.btn-primary-pulse {
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 4px 15px rgba(0, 188, 212, 0.4);
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: 0 8px 25px rgba(0, 188, 212, 0.7);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 4px 15px rgba(0, 188, 212, 0.4);
+    }
+}
+
+/* Optional: Ripple effect for buttons (requires JS to add .ripple-effect span) */
+/* .btn .ripple-effect {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    animation: ripple 0.6s linear forwards;
+    transform: scale(0);
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+} */
+
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .leaderboard-header h1 {
+        font-size: 2em;
+    }
+
+    .leaderboard-container {
+        padding: var(--spacing-md);
+        margin: var(--spacing-sm); /* Less margin on smaller screens */
+    }
+
+    .leaderboard-table thead th,
+    .leaderboard-table tbody td {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: 0.9em;
+    }
+
+    .leaderboard-table .rank {
+        font-size: 1.1em;
+        width: 50px;
+    }
+
+    .leaderboard-table .score {
+        font-size: 0.95em;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+
+    .leaderboard-controls {
+        flex-direction: column; /* Stack buttons vertically */
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .leaderboard-header h1 {
+        font-size: 1.7em;
+    }
+
+    .leaderboard-container {
+        border-radius: 15px;
+    }
+}
